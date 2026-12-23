@@ -1,5 +1,5 @@
 // Hors ligne : le jeu est mis en cache ; en ligne, la page est toujours reprise à jour.
-const V = 'dernier-etage-v1';
+const V = 'dernier-etage-v2';
 const FILES = ['./', 'three.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/federo-latin-400-normal.woff2', 'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-800-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dernier-etage-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
